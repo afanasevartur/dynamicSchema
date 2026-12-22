@@ -1,0 +1,2 @@
+{"event_id":"o-1007","customer_id":"c-03","order_date":"2026-01-10","amount":42.50,"status":"paid","currency":"MYR","channel":"mobile","discount_amount":2.50,"campaign":{"name":"new_year","source":"email"}}
+{"event_id":"o-1008","customer_id":"c-05","order_date":"2026-01-11","amount":310.00,"status":"paid","currency":"MYR","channel":"web","discount_amount":10.00,"campaign":{"name":"member_week","source":"push"}}

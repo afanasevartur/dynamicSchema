@@ -1,0 +1,3 @@
+{"event_id":"o-1004","customer_id":"c-01","order_date":"2026-01-08","amount":200.75,"status":"paid","currency":"MYR","channel":"web","discount_amount":10.0}
+{"event_id":"o-1005","customer_id":"c-04","order_date":"2026-01-08","amount":75.50,"status":"paid","currency":"MYR","channel":"mobile","discount_amount":0.0}
+{"event_id":"o-1006","customer_id":"c-02","order_date":"2026-01-09","amount":150.25,"status":"refunded","currency":"MYR","channel":"partner","discount_amount":15.0}

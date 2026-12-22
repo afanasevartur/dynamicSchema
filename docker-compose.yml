@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: warehouse
+      POSTGRES_USER: elt
+      POSTGRES_PASSWORD: elt_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - ./sql:/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U elt -d warehouse"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  pipeline:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://elt:elt_dev_password@postgres:5432/warehouse
+      DATA_DIR: /app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
